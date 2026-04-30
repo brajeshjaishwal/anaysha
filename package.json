@@ -1,0 +1,17 @@
+{
+  "name": "anaysha-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Anaysha — eco-sanctuary marketing site",
+  "scripts": {
+    "build:css": "tailwindcss -i ./input.css -o ./tailwind.css --minify",
+    "watch:css": "tailwindcss -i ./input.css -o ./tailwind.css --watch",
+    "build:dist": "npm run build:css && rm -rf dist && mkdir -p dist && cp index.html about.html contact.html privacy.html terms.html styles.css tailwind.css site.js logo.png og-image.jpg robots.txt sitemap.xml dist/",
+    "deploy:check": "ls -la dist/ && echo '\\n=== file count ===' && ls dist/ | wc -l"
+  },
+  "devDependencies": {
+    "@tailwindcss/container-queries": "^0.1.1",
+    "@tailwindcss/forms": "^0.5.7",
+    "tailwindcss": "^3.4.0"
+  }
+}
